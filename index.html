@@ -1,0 +1,499 @@
+<index.html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>庞宇 | 全链路跨境品牌视觉专家</title>
+    <style>
+        /* 全局重置与基础样式 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background: #f9f9f9; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img, video { max-width: 100%; display: block; }
+        
+        /* 导航栏 */
+        nav { 
+            position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(10px); z-index: 1000; padding: 15px 5%; 
+            display: flex; justify-content: space-between; align-items: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #ff9900; letter-spacing: -1px; }
+        .nav-links a { 
+            margin-left: 30px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; 
+            position: relative; padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ff9900;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .nav-links a:hover { color: #ff9900; }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        
+        /* 通用区块样式 */
+        section { padding: 100px 5%; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; }
+        .section-subtitle { color: #666; margin-bottom: 50px; font-size: 1.1rem; }
+        .highlight { color: #ff9900; }
+        
+        /* 1. 首页 Hero */
+        #home { 
+            height: 100vh; display: flex; align-items: center; justify-content: center; 
+            text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+            url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; color: #fff; padding-top: 80px; 
+        }
+        .hero-tag { 
+            background: #ff9900; color: #000; padding: 5px 15px; border-radius: 20px; 
+            font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 20px; 
+        }
+        .hero-title { font-size: 4rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero-stats { display: flex; gap: 50px; justify-content: center; margin-top: 40px; }
+        .stat-item h3 { 
+            font-size: 3rem; color: #ff9900; 
+            min-width: 80px; /* 防止数字滚动时抖动 */
+            display: inline-block;
+        }
+        
+        /* 2. 作品展示 (新增：支持大量项目) */
+        .filter-tabs { display: flex; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn { 
+            padding: 10px 24px; border: 2px solid #eee; border-radius: 30px; 
+            background: #fff; cursor: pointer; font-weight: 600; font-size: 0.9rem; 
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            background: #fff5e6;
+            border-color: #ff9900;
+            color: #ff9900;
+            transform: translateY(-2px);
+        }
+        .filter-btn.active { 
+            background: #ff9900; border-color: #ff9900; color: #000; 
+            box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+        }
+        /* 作品展示网格 - 优化响应式 */
+        .massive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px; /* 略微增加间隙，提升呼吸感 */
+        }
+        .project-card { 
+            background: #fff; border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+        .project-card:hover { 
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        /* 添加一个优雅的底部边框色动画 */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff9900, #ffcc00);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        .project-thumb { height: 200px; background: #eee; overflow: hidden; position: relative; }
+        .project-thumb img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-thumb img { transform: scale(1.08); }
+        .project-info { padding: 20px; }
+        .project-info h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .project-info span { font-size: 0.85rem; color: #888; }
+        
+        /* 3. AI 赋能提效 */
+        #ai-power { background: #111; color: #fff; }
+        #ai-power .section-subtitle { color: #aaa; }
+        .ai-card { background: #222; border: 1px solid #333; }
+        .ai-card h3 { color: #fff; }
+        .ai-card p { color: #aaa; }
+        .ai-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .ai-stat-box { 
+            background: #222; padding: 30px; border-radius: 10px; text-align: center; border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        .ai-stat-box:hover {
+            transform: translateY(-5px);
+            border-color: #ff9900;
+            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.1);
+        }
+        .ai-stat-box h3 { 
+            font-size: 2.5rem; color: #ff9900; 
+            min-width: 60px;
+            display: inline-block;
+        }
+        .ai-stat-box p { color: #aaa; margin-top: 10px; }
+        .tech-stack { margin-top: 60px; text-align: center; }
+        .tech-stack p { color: #888; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        .tech-stack span { 
+            font-size: 1.2rem; font-weight: bold; color: #fff; margin: 0 15px; display: inline-block; margin-bottom: 10px;
+            padding: 5px 15px;
+            background: #333;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .tech-stack span:hover {
+            background: #ff9900;
+            color: #000;
+            transform: translateY(-3px);
+        }
+        
+        /* 4. 设计方法论 */
+        .methodology-wrapper { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; 
+            background: #fff; padding: 50px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+        }
+        .method-chart { 
+            background: #f4f4f4; height: 350px; border-radius: 10px; display: flex; 
+            align-items: center; justify-content: center; font-size: 1.2rem; color: #999; 
+            border: 2px dashed #ddd;
+            transition: all 0.3s ease;
+        }
+        .method-chart:hover {
+            border-color: #ff9900;
+            background: #f9f9f9;
+            transform: scale(1.01);
+        }
+        .method-steps { list-style: none; }
+        .method-steps li { 
+            margin-bottom: 20px; padding-left: 30px; position: relative; 
+            transition: transform 0.3s ease;
+            cursor: default;
+        }
+        .method-steps li:hover {
+            transform: translateX(5px);
+        }
+        .method-steps li::before { 
+            content: ''; position: absolute; left: 0; top: 5px; width: 15px; height: 15px; 
+            background: #ff9900; border-radius: 50%; 
+            transition: all 0.3s ease;
+        }
+        .method-steps li:hover::before {
+            background: #ffcc00;
+            transform: scale(1.2);
+        }
+        
+        /* 5. 亚马逊百强 & 工作经验 (新增整合样式) */
+        #amazon-rank { background: #fff; }
+        .chart-container { 
+            background: #fff; padding: 30px; border-radius: 15px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 50px; 
+        }
+        .rank-item { 
+            display: flex; justify-content: space-between; padding: 18px 20px; 
+            border-bottom: 1px solid #eee; font-size: 1rem; 
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            cursor: default;
+        }
+        .rank-item:hover {
+            background-color: #f9f9f9;
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .rank-item:last-child { border-bottom: none; }
+        .rank-num { font-weight: 800; color: #e74c3c; }
+        
+        /* 6. 联系 */
+        #contact { background: #111; color: #fff; text-align: center; }
+        .btn { 
+            display: inline-block; padding: 15px 40px; background: #ff9900; color: #000; 
+            font-weight: bold; border-radius: 50px; margin-top: 30px; transition: all 0.3s ease; 
+        }
+        .btn:hover { 
+            background: #fff; 
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) { 
+            .hero-title { font-size: 2.5rem; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .methodology-wrapper { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .massive-grid { 
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+                gap: 20px;
+            }
+            .project-thumb { height: 180px; }
+            
+            /* 时间轴移动端适配 */
+            .timeline-item { width: 100%; left: 0 !important; padding: 15px 20px; }
+            .timeline::after { left: 20px; }
+        }
+        @media (max-width: 480px) {
+            .massive-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .project-card {
+                margin-bottom: 10px;
+            }
+            .hero-stats .stat-item h3 {
+                font-size: 2.2rem;
+            }
+            .ai-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">PANGYU.DESIGN</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#works">作品展示</a>
+            <a href="#amazon-rank">百强战绩</a>
+            <a href="#ai-power">AI赋能</a>
+            <a href="#methodology">方法论</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- 1. 首页 Hero -->
+    <section id="home">
+        <div>
+            <span class="hero-tag">全链路跨境品牌视觉专家</span>
+            <h1 class="hero-title">用视觉驱动<br><span class="highlight">10+ 亚马逊百强爆款</span></h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">从站内转化到站外裂变，从产品主图到 CES 展会落地</p>
+            <div class="hero-stats">
+                <!-- 更新首页统计数据，加入数字滚动效果 -->
+                <div class="stat-item"><h3 class="count-up" data-target="10">0</h3><p>Amazon Best Sellers</p></div>
+                <div class="stat-item"><h3 class="count-up" data-target="50">0</h3><p>服务跨境品牌</p></div>
+                <div class="stat-item"><h3 class="count-up" data-target="100">0</h3><p>CES 展会全案落地</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 作品展示 -->
+    <section id="works">
+        <h2 class="section-title">电子产品<span class="highlight">作品展示</span></h2>
+        <p class="section-subtitle">涵盖亚马逊主图、A+ 页面、视频脚本及社媒素材，专注 3C/智能硬件/小家电</p>
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterWorks('all')">全部项目</button>
+            <button class="filter-btn" onclick="filterWorks('main')">亚马逊主图</button>
+            <button class="filter-btn" onclick="filterWorks('aplus')">A+ 页面</button>
+            <button class="filter-btn" onclick="filterWorks('video')">社媒/视频</button>
+        </div>
+        <div class="massive-grid" id="workGrid">
+            <!-- 示例项目 -->
+            <div class="project-card" data-type="main">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/ff9900/fff?text=Smart+Watch+Main" alt="智能手表主图"></div>
+                <div class="project-info"><h4>智能手表 - 类目 #1</h4><span>亚马逊主图 / 卖点可视化</span></div>
+            </div>
+            <div class="project-card" data-type="aplus">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/333/fff?text=Earbuds+A%2B" alt="耳机A+"></div>
+                <div class="project-info"><h4>降噪耳机 - A+ 重构</h4><span>A+ 页面 / 转化率 +25%</span></div>
+            </div>
+            <div class="project-card" data-type="video">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/9b59b6/fff?text=TikTok+Video" alt="社媒视频"></div>
+                <div class="project-info"><h4>户外储能 - TikTok 爆款</h4><span>社媒视频 / 播放 50W+</span></div>
+            </div>
+            <div class="project-card" data-type="main">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/4a90e2/fff?text=Robot+Vacuum" alt="扫地机主图"></div>
+                <div class="project-info"><h4>扫地机器人 - 视觉升级</h4><span>亚马逊主图 / 点击率 +18%</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 新增：亚马逊百强战绩模块 -->
+    <section id="amazon-rank">
+        <div class="container">
+            <h2 class="section-title">亚马逊百强<span class="highlight">战绩墙</span></h2>
+            <p class="section-subtitle">经手设计视觉的超过 <strong style="color: #e74c3c;">10款产品</strong> 曾进入 Best Sellers Rank Top 10 Buffer，驱动销量增长。</p>
+            <div class="chart-container">
+                <!-- 模拟图表区域 -->
+                <div style="height: 300px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px dashed #ddd; color: #999;">
+                    [此处可插入 BSR 排名趋势图 / 数据看板截图]
+                </div>
+                <!-- 上榜产品列表 -->
+                <div style="margin-top: 30px;">
+                    <h4 style="margin-bottom: 15px; color: #333; border-left: 4px solid #ff9900; padding-left: 10px;">核心爆款案例（部分）</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li class="rank-item"><span><strong>智能扫地机 S31</strong> - Home & Kitchen</span><span class="rank-num">#12</span></li>
+                        <li class="rank-item"><span><strong>降噪耳机 X5</strong> - Electronics</span><span class="rank-num">#8</span></li>
+                        <li class="rank-item"><span><strong>便携储能电源</strong> - Tools & Home</span><span class="rank-num">#25</span></li>
+                        <li class="rank-item"><span><strong>电动滑板车 Pro</strong> - Sports</span><span class="rank-num">#45</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AI 赋能提效 -->
+    <section id="ai-power">
+        <h2 class="section-title" style="color:#fff;">AI 赋能与<span class="highlight">设计提效</span></h2>
+        <p class="section-subtitle">全面拥抱生成式 AI 工作流，重塑视觉生产力，实现降本增效与创意爆发</p>
+        <div class="ai-stats">
+            <!-- 为AI数据添加数字滚动效果 -->
+            <div class="ai-stat-box"><h3 class="count-up" data-target="80">0</h3><p>场景图产出效率提升</p></div>
+            <div class="ai-stat-box"><h3 class="count-up" data-target="100">0</h3><p>单月批量生成营销素材</p></div>
+            <div class="ai-stat-box"><h3 class="count-up" data-target="0">0</h3><p>外包 3D 建模与摄影成本</p></div>
+        </div>
+        <div class="massive-grid">
+            <div class="project-card ai-card">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/222/ff9900?text=AI+Scene" alt="AI场景"></div>
+                <div class="project-info"><h4 style="color:#fff;">AI 批量生成场景图</h4><span style="color:#aaa;">Stable Diffusion / ControlNet</span></div>
+            </div>
+            <div class="project-card ai-card">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/222/ff9900?text=AI+3D" alt="AI3D"></div>
+                <div class="project-info"><h4 style="color:#fff;">AI 辅助 3D 渲染</h4><span style="color:#aaa;">Blender / Midjourney</span></div>
+            </div>
+            <div class="project-card ai-card">
+                <div class="project-thumb"><img src="https://placehold.co/400x300/222/ff9900?text=AI+Video" alt="AI视频"></div>
+                <div class="project-info"><h4 style="color:#fff;">AI 视频分镜生成</h4><span style="color:#aaa;">Runway / Pika</span></div>
+            </div>
+        </div>
+        <div class="tech-stack">
+            <p>My AI Tech Stack</p>
+            <div>
+                <span>Midjourney</span><span>Stable Diffusion</span><span>Runway Gen-2</span><span>ChatGPT</span><span>Photoshop AI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 设计方法论 -->
+    <section id="methodology" style="background:#fff;">
+        <h2 class="section-title">设计思考与<span class="highlight">方法论</span></h2>
+        <p class="section-subtitle">不止于“怎么做”，更展示“为什么这么做”（框架已脱敏）</p>
+        <div class="methodology-wrapper">
+            <div class="method-chart">[ 此处放置你的《平面设计需求层次》金字塔图 ]</div>
+            <div>
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem;">系统化视觉拆解流程</h3>
+                <ul class="method-steps">
+                    <li><strong>需求雷达拆解：</strong>从功能、情感、人群三维度定位视觉锤</li>
+                    <li><strong>竞品差异化分析：</strong>建立全局表现划分表，寻找视觉空白区</li>
+                    <li><strong>卖点文案推导：</strong>将技术参数转化为用户可感知的视觉场景</li>
+                    <li><strong>全链路视觉统一：</strong>确保主图、A+、社媒素材品牌调性一致</li>
+                </ul>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">* 核心分析模型与数据已做脱敏处理，完整方法论欢迎面试交流</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 联系 -->
+    <section id="contact">
+        <h2 class="section-title" style="color: #fff;">开启品牌视觉增长</h2>
+        <p class="section-subtitle" style="color: #aaa;">无论是亚马逊爆款打造，还是 CES 展会全案落地，期待与您合作</p>
+        <a href="#" class="btn">下载完整 PDF 简历</a>
+        <p style="margin-top: 20px; color: #888; font-size: 0.9rem;">© 2026 PANGYU.DESIGN</p>
+    </section>
+
+    <script>
+        // 数字滚动动画函数
+        function animateCountUp() {
+            const countElements = document.querySelectorAll('.count-up');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // 当元素30%进入视口时触发
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        const target = parseInt(element.getAttribute('data-target'));
+                        const suffix = element.getAttribute('data-suffix') || '';
+                        const duration = 1500; // 动画持续时间（毫秒）
+                        const step = target / (duration / 16); // 每16ms（约一帧）增加的值
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                element.textContent = target + suffix;
+                                clearInterval(timer);
+                                observer.unobserve(element); // 动画完成后停止观察
+                            } else {
+                                element.textContent = Math.floor(current) + suffix;
+                            }
+                        }, 16);
+                    }
+                });
+            }, observerOptions);
+
+            countElements.forEach(el => observer.observe(el));
+        }
+
+        // 页面加载完成后初始化数字滚动动画
+        document.addEventListener('DOMContentLoaded', animateCountUp);
+
+        // 简单的作品筛选功能（保持你原有的交互）
+        function filterWorks(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const projects = document.querySelectorAll('.project-card');
+
+            // 更新按钮状态
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(category)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // 筛选项目
+            projects.forEach(project => {
+                if (category === 'all' || project.getAttribute('data-type') === category) {
+                    project.style.display = 'block';
+                    setTimeout(() => {
+                        project.style.opacity = '1';
+                        project.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    project.style.opacity = '0';
+                    project.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        project.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
